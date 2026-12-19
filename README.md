@@ -37,6 +37,7 @@ Sano Apotheke is a multilingual, static web project built with HTML, CSS, and Ja
 ├── style.css                  # Site styles
 ├── script.js                  # Frontend behavior
 ├── translations.json          # Localized content
+├── notices.json               # Scheduled customer notices & holiday hours
 ├── sitemap.xml
 ├── robots.txt
 ├── img/                       # Images and branding assets
@@ -70,6 +71,20 @@ The following GitHub Actions secrets are required:
 - `STRATO_USERNAME`
 - `STRATO_SERVER`
 - `STRATO_PASSWORD`
+
+## Scheduled Notices (`notices.json`)
+
+The website can automatically show a modal notice (e.g. holiday opening hours) to visitors on both desktop and mobile during a configured date range (`Europe/Berlin` time). After closing it, visitors can reopen the active notice anytime from the **Öffnungszeiten** section under `#kontakt`.
+
+Edit `notices.json` without touching HTML, CSS, or JavaScript:
+
+- `enabled`: `true` or `false` to turn a notice on/off immediately.
+- `startDate` / `endDate`: `"YYYY-MM-DD"` (or `"YYYY-MM-DDTHH:MM"` in Berlin time). Outside this window, the notice stays hidden automatically.
+- `showOncePerSession`: When `true` (default), closing the notice hides it for the rest of the browser session.
+- `title`, `message`, `note`: Either a plain string or an object keyed by language (`de`, `en`, `ar`, `ru`, `uk`).
+- `schedule`: Optional list of day rows with `date` (`"YYYY-MM-DD"`), `status` (`"open"`, `"holiday"`, `"closed"`, or `"notdienst"`), and optional `hours` (e.g. `"09:00 – 14:00"` or `"08:00"`).
+
+To preview a notice before its `startDate`, open the site with `?preview-notice=1` (or `?preview-notice=<notice-id>`).
 
 ## Maintenance
 

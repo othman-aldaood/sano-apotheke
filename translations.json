@@ -66,7 +66,16 @@
     "mapConsentText": "Mit dem Laden der Karte werden Daten an Google übertragen. Mehr dazu in unserer <a href=\"impressum.html#datenschutz\">Datenschutzerklärung</a>.",
     "mapConsentButton": "Karte laden",
     "mapOpenExternal": "Route in Google Maps öffnen",
-    "navPrivacy": "Datenschutz"
+    "navPrivacy": "Datenschutz",
+    "noticeClose": "Verstanden",
+    "noticeCloseAria": "Hinweis schließen",
+    "noticeToday": "Heute",
+    "noticeStatusHoliday": "Feiertag",
+    "noticeStatusClosed": "geschlossen",
+    "noticeStatusNotdienst": "Notdienst 24h",
+    "noticeDateCol": "Datum",
+    "noticeHoursCol": "Öffnungszeiten",
+    "noticeReopenPrefix": "Aktueller Hinweis:"
   },
   "en": {
     "siteTitle": "Sano-Apotheke Köpenick – Your Pharmacy in Berlin | E-Prescription & Delivery",
@@ -135,7 +144,16 @@
     "mapConsentText": "Loading the map transfers data to Google. Learn more in our <a href=\"impressum.html#datenschutz\">privacy policy</a>.",
     "mapConsentButton": "Load map",
     "mapOpenExternal": "Open route in Google Maps",
-    "navPrivacy": "Privacy"
+    "navPrivacy": "Privacy",
+    "noticeClose": "Got it",
+    "noticeCloseAria": "Close notice",
+    "noticeToday": "Today",
+    "noticeStatusHoliday": "Public Holiday",
+    "noticeStatusClosed": "Closed",
+    "noticeStatusNotdienst": "24h Emergency Service",
+    "noticeDateCol": "Date",
+    "noticeHoursCol": "Opening Hours",
+    "noticeReopenPrefix": "Current Notice:"
   },
   "ar": {
     "siteTitle": "صيدلية سانو كوبنيك – صيدليتك في برلين | الوصفة الإلكترونية والتوصيل",
@@ -204,7 +222,16 @@
     "mapConsentText": "عند تحميل الخريطة يتم نقل بيانات إلى Google. لمزيد من المعلومات راجع <a href=\"impressum.html#datenschutz\">سياسة الخصوصية</a>.",
     "mapConsentButton": "تحميل الخريطة",
     "mapOpenExternal": "فتح الطريق في خرائط Google",
-    "navPrivacy": "الخصوصية"
+    "navPrivacy": "الخصوصية",
+    "noticeClose": "حسناً",
+    "noticeCloseAria": "إغلاق الإشعار",
+    "noticeToday": "اليوم",
+    "noticeStatusHoliday": "عطلة رسمية",
+    "noticeStatusClosed": "مغلق",
+    "noticeStatusNotdienst": "مناوبة طوارئ 24 ساعة",
+    "noticeDateCol": "التاريخ",
+    "noticeHoursCol": "أوقات العمل",
+    "noticeReopenPrefix": "إشعار حالي:"
   },
   "ru": {
     "siteTitle": "Аптека Сано Кёпеник – ваша аптека в Берлине | Электронный рецепт и доставка",
@@ -273,7 +300,16 @@
     "mapConsentText": "При загрузке карты данные передаются в Google. Подробнее в нашей <a href=\"impressum.html#datenschutz\">политике конфиденциальности</a>.",
     "mapConsentButton": "Загрузить карту",
     "mapOpenExternal": "Открыть маршрут в Google Maps",
-    "navPrivacy": "Конфиденциальность"
+    "navPrivacy": "Конфиденциальность",
+    "noticeClose": "Понятно",
+    "noticeCloseAria": "Закрыть уведомление",
+    "noticeToday": "Сегодня",
+    "noticeStatusHoliday": "Праздничный день",
+    "noticeStatusClosed": "Закрыто",
+    "noticeStatusNotdienst": "Дежурство 24ч",
+    "noticeDateCol": "Дата",
+    "noticeHoursCol": "Часы работы",
+    "noticeReopenPrefix": "Актуальное объявление:"
   },
   "uk": {
     "siteTitle": "Аптека Сано Кьопенік – ваша аптека в Берліні | Е-рецепт і доставка",
@@ -342,6 +378,15 @@
     "mapConsentText": "Під час завантаження карти дані передаються до Google. Детальніше в нашій <a href=\"impressum.html#datenschutz\">політиці конфіденційності</a>.",
     "mapConsentButton": "Завантажити карту",
     "mapOpenExternal": "Відкрити маршрут у Google Maps",
-    "navPrivacy": "Конфіденційність"
+    "navPrivacy": "Конфіденційність",
+    "noticeClose": "Зрозуміло",
+    "noticeCloseAria": "Закрити сповіщення",
+    "noticeToday": "Сьогодні",
+    "noticeStatusHoliday": "Святковий день",
+    "noticeStatusClosed": "Зачинено",
+    "noticeStatusNotdienst": "Чергування 24 год",
+    "noticeDateCol": "Дата",
+    "noticeHoursCol": "Години роботи",
+    "noticeReopenPrefix": "Актуальне оголошення:"
   }
 }

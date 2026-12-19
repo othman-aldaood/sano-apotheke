@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="./vendor/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="./vendor/bootstrap-icons/bootstrap-icons.min.css">
     <link rel="icon" type="image/svg+xml" href="./img/logos/Deutsche_Apotheke_Logo.svg">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 
     <!-- Strukturierte Daten für Google (lokale Suche / Maps) -->
     <script type="application/ld+json">
@@ -339,6 +339,10 @@
                         <h3 class="h5 mt-4" data-lang="contactHours">Öffnungszeiten</h3>
                         <p data-lang="hoursMoFr">Montag - Freitag: 08:00 - 19:00 Uhr</p>
                         <p data-lang="hoursSa">Samstag: 10:00 - 19:00 Uhr</p>
+                        <button type="button" id="notice-reopen-btn" class="notice-reopen-btn mt-3" hidden>
+                            <i class="bi bi-calendar2-week-fill" aria-hidden="true"></i>
+                            <span id="notice-reopen-label"></span>
+                        </button>
                     </div>
                     <div class="col-lg-6 mt-4 mt-lg-0">
                         <!-- Google Maps wird erst nach Klick geladen (DSGVO) -->
@@ -386,8 +390,24 @@
         </div>
     </footer>
 
+    <dialog id="notice-dialog" class="notice-dialog" closedby="any" aria-labelledby="notice-dialog-title">
+        <div class="notice-dialog-header">
+            <div class="notice-dialog-heading">
+                <span class="notice-dialog-icon" aria-hidden="true"><i class="bi bi-calendar2-week-fill"></i></span>
+                <h2 id="notice-dialog-title" class="notice-dialog-title">Öffnungszeiten an den Feiertagen</h2>
+            </div>
+            <button type="button" id="notice-dialog-close-x" class="notice-dialog-close" aria-label="Hinweis schließen">
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="notice-dialog-body" id="notice-dialog-body"></div>
+        <form method="dialog" class="notice-dialog-footer" id="notice-dialog-form">
+            <button type="submit" value="confirm" class="btn btn-primary-color notice-dialog-confirm" id="notice-dialog-confirm" data-lang="noticeClose" autofocus>Verstanden</button>
+        </form>
+    </dialog>
+
     <script src="./vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
-    <script src="script.js" defer></script>
+    <script src="script.js?v=2" defer></script>
 </body>
 
 </html>

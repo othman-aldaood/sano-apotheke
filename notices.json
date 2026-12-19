@@ -1,0 +1,33 @@
+{
+  "timezone": "Europe/Berlin",
+  "notices": [
+    {
+      "id": "feiertage-2026-2027",
+      "enabled": true,
+      "startDate": "2026-12-19",
+      "endDate": "2027-01-03",
+      "showOncePerSession": false,
+      "title": {
+        "de": "Öffnungszeiten an den Feiertagen",
+        "en": "Holiday Opening Hours",
+        "ar": "أوقات العمل خلال العطلات",
+        "ru": "Часы работы в праздничные дни",
+        "uk": "Графік роботи у святкові дні"
+      },
+      "message": "",
+      "schedule": [
+        { "date": "2026-12-24", "status": "open", "hours": "09:00 – 14:00" },
+        { "date": "2026-12-25", "status": "holiday" },
+        { "date": "2026-12-26", "status": "holiday" },
+        { "date": "2026-12-27", "status": "closed" },
+        { "date": "2026-12-28", "status": "open", "hours": "08:00 – 19:00" },
+        { "date": "2026-12-29", "status": "notdienst", "hours": "08:00" },
+        { "date": "2026-12-30", "status": "open", "hours": "08:00 – 19:00" },
+        { "date": "2026-12-31", "status": "open", "hours": "09:00 – 14:00" },
+        { "date": "2027-01-01", "status": "holiday" },
+        { "date": "2027-01-02", "status": "closed" }
+      ],
+      "note": ""
+    }
+  ]
+}
