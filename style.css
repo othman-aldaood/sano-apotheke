@@ -725,3 +725,380 @@ a:focus-visible, button:focus-visible {
 [dir="rtl"] .me-2 { margin-left: 0.5rem; margin-right: 0; }
 [dir="rtl"] .ms-auto { margin-right: auto; margin-left: 0; }
 
+/* ========================================
+   Geplanter Kundenhinweis (Native Dialog)
+   ======================================== */
+.notice-reopen-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(198, 40, 40, 0.3);
+    background: rgba(198, 40, 40, 0.07);
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.notice-reopen-btn[hidden] {
+    display: none;
+}
+.notice-reopen-btn:hover {
+    background: rgba(198, 40, 40, 0.13);
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.notice-dialog {
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    width: min(480px, calc(100vw - 1.5rem));
+    max-width: 100%;
+    max-height: min(88dvh, 720px);
+    margin: auto;
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .notice-dialog {
+        transform: scale(0.96) translateY(8px);
+    }
+}
+
+.notice-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.notice-dialog:modal {
+    overscroll-behavior: contain;
+}
+
+.notice-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgba(15, 23, 42, 0);
+    backdrop-filter: blur(0px);
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+}
+
+.notice-dialog[open]:where(:not([data-closing])) {
+    opacity: 1;
+}
+
+@starting-style {
+    .notice-dialog[open]:where(:not([data-closing])) {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .notice-dialog[open]:where(:not([data-closing])) {
+        transform: scale(1) translateY(0);
+    }
+
+    @starting-style {
+        .notice-dialog[open]:where(:not([data-closing])) {
+            transform: scale(0.96) translateY(8px);
+        }
+    }
+}
+
+.notice-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+@starting-style {
+    .notice-dialog[open]:where(:not([data-closing]))::backdrop {
+        background-color: rgba(15, 23, 42, 0);
+        backdrop-filter: blur(0px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .notice-dialog,
+    .notice-dialog::backdrop {
+        transition-duration: 0.1s;
+    }
+}
+
+.notice-dialog-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.notice-dialog-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.notice-dialog-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.notice-dialog-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
+}
+
+.notice-dialog-close {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border: 0;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.notice-dialog-close:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+.notice-dialog-close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.notice-dialog-body {
+    padding: 1rem 1.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex: 1 1 auto;
+}
+
+.notice-dialog-message {
+    margin: 0 0 0.9rem 0;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--text);
+}
+
+.notice-schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.notice-schedule-table tbody tr {
+    border-bottom: 1px solid #eef0f2;
+    transition: background-color 0.15s ease;
+}
+.notice-schedule-table tbody tr:last-child {
+    border-bottom: 0;
+}
+.notice-schedule-table tbody tr:hover {
+    background: #f8f9fa;
+}
+.notice-schedule-table tbody tr.notice-row-today {
+    background: #fff5f5;
+}
+.notice-schedule-table tbody tr.notice-row-today:hover {
+    background: #ffecec;
+}
+
+.notice-schedule-table td {
+    padding: 0.65rem 0.45rem;
+    vertical-align: middle;
+}
+
+.notice-date-cell {
+    text-align: start;
+    white-space: nowrap;
+}
+
+.notice-date-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.notice-weekday {
+    display: inline-block;
+    min-width: 2.1rem;
+    padding: 0.12rem 0.4rem;
+    border-radius: 6px;
+    background: #f1f3f5;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.notice-date {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--text);
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.notice-today-pill {
+    display: inline-block;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.notice-hours-cell {
+    text-align: end;
+}
+
+.notice-hours-open {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--text);
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.notice-badge {
+    display: inline-block;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.notice-badge-holiday {
+    background: #fdecec;
+    color: #b71c1c;
+}
+
+.notice-badge-closed {
+    background: #f1f3f5;
+    color: #495057;
+}
+
+.notice-badge-notdienst {
+    background: #fff3cd;
+    color: #8a5300;
+    border: 1px solid #ffe08a;
+}
+
+.notice-dialog-note {
+    margin: 0.9rem 0 0 0;
+    padding: 0.7rem 0.85rem;
+    border-radius: 10px;
+    background: #f8f9fa;
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.notice-dialog-footer {
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--border);
+    background: #fafafa;
+    display: flex;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+.notice-dialog-confirm {
+    padding: 0.55rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+@media (max-width: 576px) {
+    .notice-dialog {
+        width: calc(100vw - 1rem);
+        max-height: min(90dvh, 720px);
+        border-radius: 14px;
+    }
+    .notice-dialog-header {
+        padding: 0.9rem 1rem;
+    }
+    .notice-dialog-title {
+        font-size: 1.02rem;
+    }
+    .notice-dialog-icon {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        font-size: 1rem;
+    }
+    .notice-dialog-close {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+    .notice-dialog-body {
+        padding: 0.7rem 0.85rem;
+    }
+    .notice-schedule-table {
+        font-size: 0.87rem;
+    }
+    .notice-schedule-table td {
+        padding: 0.5rem 0.25rem;
+    }
+    .notice-badge {
+        padding: 0.18rem 0.5rem;
+        font-size: 0.76rem;
+        white-space: normal;
+    }
+    .notice-date-wrap {
+        gap: 0.3rem;
+    }
+    .notice-weekday {
+        min-width: 1.85rem;
+        padding: 0.1rem 0.3rem;
+        font-size: 0.72rem;
+    }
+    .notice-dialog-footer {
+        padding: 0.75rem 1rem;
+    }
+    .notice-dialog-confirm {
+        width: 100%;
+    }
+}
+
